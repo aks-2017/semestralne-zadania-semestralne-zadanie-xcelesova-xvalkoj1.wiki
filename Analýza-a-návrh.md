@@ -62,3 +62,7 @@ Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pr
 # **5.Zdroje**
 
 [1] WANG, Huan-zhao, et al. A secure and high-performance multi-controller architecture for software-defined networking. Frontiers of Information Technology &amp; Electronic Engineering, 2016, 17.7: 634-646.
+[3] ROUSE, M. and BURKE, J.: Software-defined networking. [Online] http://searchsdn.techtarget.com/definition/software-defined-networking-SDN
+[4] ROUSE, M.: Data plane (DP). [Online] http://searchsdn.techtarget.com/definition/data-plane-DP
+[5] XIA, Wenfeng, et al. A survey on software-defined networking. IEEE Communications Surveys & Tutorials, 2015, 17.1: 27-51.
+
