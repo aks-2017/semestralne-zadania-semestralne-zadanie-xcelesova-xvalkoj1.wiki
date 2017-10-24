@@ -26,6 +26,8 @@ Open Network Operating System poskytuje riadiacu časť pre softvérovo definova
 
 ## 1.5. Kontrolér Floodlight
 
+Floodlight je kontrolér SDN sietí, ktorý ponúka spoločnosť Big Switch Networks, ktorá pracuje s OpenFlow protokolom na riadenie tokov. Kontrolér je zodpovedný za udržiavanie všetkých sieťových pravidiel. Floodlight kontroler je stále open source, nezapojil sa do projektu OpenDaylight. Výhodami Floodlight sú tie, že je vhodný pre vývojárov, nakoľko im umožňuje ľahko prispôsobiť softvér a vyvíjať aplikácie. Zdrojový kód kontrolera je napísaný v jazyku Java. Zahrnuté sú aplikačné rozhrania - REST API, ktoré uľahčujú programovanie rozhrania s produktom a webstránka kontrolera ponúka príklady kódov, ktoré napomáhajú vývojárom pri budovaní kódu. Floodlight funguje v rôznych prostrediach a môže sa zhodovať s tým, čo už majú podniky k dispozícii. Taktiež môže byť spustený ako sieťový backend pre OpenStack pomocou doplnku Neutron.
+
 ## 1.6. Mininet
 
 
