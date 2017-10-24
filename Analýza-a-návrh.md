@@ -22,13 +22,16 @@ Tento kontrolér poskytuje softvérové komponenty, ktoré umožňujú jednoduch
 
 ## 1.4. Kontrolér ONOS
 
-Open Network Operating System poskytuje riadiacu časť pre softvérovo definované siete, správu sieťových komponentov, ako sú prepínače a poskytuje komunikačné služby koncovým hostiteľom a susedným sieťam. 
+Open Network Operating System poskytuje riadiacu časť pre softvérovo definované siete, správu sieťových komponentov, ako sú prepínače a poskytuje komunikačné služby koncovým hostiteľom a susedným sieťam. Môže bežať ako distribuovaný systém na viacerých serveroch, čo mu umožňuje využívať zdroje CPU a pamäte viacerých serverov, zatiaľ čo poskytuje odolnosť voči chybám v dôsledku zlyhania servera a potenciálne podporuje upgrade hardvéru a softvéru bez prerušenia sieťovej prevádzky [6].
 
 ## 1.5. Kontrolér Floodlight
 
+## 1.6. Mininet
+
+
 # **2.Existujúce riešenie**
 
-Autori [1] predstavili systém, ktorý sa zaoberá bezpečnostnými a výkonnostnými problémami súčasných SDN kontrolérov. Autori navrhli DRS (distribuované uloženie pravidiel), nové riešenie s viacerými kontrolérmi, ktoré môže pomôcť zmierniť bezpečnostné riziká v SDN a zlepšiť výkon SDN kontrolérov. Konkrétne, DRS dokáže zmierniť útok prostredníctvom zahltenia kontroléra strategickým rozdistribuovaním jednotlivých pravidiel tokov medzi kontroléry. DRS navyše používa kontrolu konzistencie založenú na MHT aby detegovalo zmeny pravidiel. Na zvýšenie výkonu DRS využíva ukladanie pravidiel do vyrovnávacej pamäte. Tým sa zníži čas potrebný na odozvu a zvýši výkon spracovania. Testovanie preukázalo efektívnosť kontroly konzistencie a aktualizácie pravidiel. Autori tvrdia, že DRS je výkonnejší a rýchlejší ako Floodlight a ONOS.
+Autori [9] predstavili systém, ktorý sa zaoberá bezpečnostnými a výkonnostnými problémami súčasných SDN kontrolérov. Autori navrhli DRS (distribuované uloženie pravidiel), nové riešenie s viacerými kontrolérmi, ktoré môže pomôcť zmierniť bezpečnostné riziká v SDN a zlepšiť výkon SDN kontrolérov. Konkrétne, DRS dokáže zmierniť útok prostredníctvom zahltenia kontroléra strategickým rozdistribuovaním jednotlivých pravidiel tokov medzi kontroléry. DRS navyše používa kontrolu konzistencie založenú na MHT aby detegovalo zmeny pravidiel. Na zvýšenie výkonu DRS využíva ukladanie pravidiel do vyrovnávacej pamäte. Tým sa zníži čas potrebný na odozvu a zvýši výkon spracovania. Testovanie preukázalo efektívnosť kontroly konzistencie a aktualizácie pravidiel. Autori tvrdia, že DRS je výkonnejší a rýchlejší ako Floodlight a ONOS.
 
 # **3.Návrh**
 
@@ -60,12 +63,21 @@ Následne otestujeme kontrolu komunikácie medzi SDN doménami. DRS automaticky 
 Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pravidiel počas behu všetkých služieb. DRS bude dynamicky odosielať pravidlá kontrolérom podľa príkazov, ktoré dostane od firewall-u.
 
 # **5.Zdroje**
+[1]
 
-[1] WANG, Huan-zhao, et al. A secure and high-performance multi-controller architecture for software-defined networking. Frontiers of Information Technology &amp; Electronic Engineering, 2016, 17.7: 634-646.
+[2]
 
 [3] ROUSE, M. and BURKE, J.: Software-defined networking. [Online] http://searchsdn.techtarget.com/definition/software-defined-networking-SDN
 
 [4] ROUSE, M.: Data plane (DP). [Online] http://searchsdn.techtarget.com/definition/data-plane-DP
 
 [5] XIA, Wenfeng, et al. A survey on software-defined networking. IEEE Communications Surveys & Tutorials, 2015, 17.1: 27-51.
+
+[6] https://wiki.onosproject.org/
+
+[7]
+
+[8]
+
+[9] WANG, Huan-zhao, et al. A secure and high-performance multi-controller architecture for software-defined networking. Frontiers of Information Technology &amp; Electronic Engineering, 2016, 17.7: 634-646.
 
