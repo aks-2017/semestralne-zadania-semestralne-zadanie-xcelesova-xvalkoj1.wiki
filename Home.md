@@ -28,7 +28,7 @@ Tento scenár bude zameraný na testovanie pravidiel. Správca vo firewall-e vyt
 
 Následne otestujeme kontrolu komunikácie medzi SDN doménami. DRS automaticky vygeneruje pravidlá pre všetky kontroléry pri zachytení paketu od zdroja.
 
-        Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pravidiel počas behu všetkých služieb. DRS bude dynamicky odosielať pravidlá kontrolérom podľa príkazov, ktoré dostane od firewall-u.
+Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pravidiel počas behu všetkých služieb. DRS bude dynamicky odosielať pravidlá kontrolérom podľa príkazov, ktoré dostane od firewall-u.
 
 # 4.Zdroje
 
