@@ -6,7 +6,8 @@ Autori [1] predstavili systém, ktorý sa zaoberá bezpečnostnými a výkonnost
 
 Našim cieľom je navrhnúť a implementovať systém, ktorý predstavili autori článku [1]. Z predstaveného systému sme si vybrali návrh a implementáciu DRS (distribuovaného úložiska pravidiel), do ktorého bude generovať pravidlá aplikácia bežiaca nad ním a to firewall. DRS bude rozdeľovať pravidlá medzi kontroléry. Každý kontrolér spravuje svoju SDN doménu, ako môžeme vidieť na obrázku 1.
 
-![Architektúra navrhovaného systému](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-xcelesova-xvalkoj1/blob/master/docs/dovi_navrh.jpg)
+### Architektúra navrhovaného systému
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-xcelesova-xvalkoj1/blob/master/docs/dovi_navrh.jpg)
 
 Z obrázku vyplýva, že firewall bude generovať pravidlá, ktoré budú uložené v DRS. DRS bude mať pohľad na celú topológiu. Na kontroléroch bude bežať Ryu kontrolér, ktorý si bude držať pravidlá a toky len pre svoju SDN doménu. Kontrolér sa bude pred vytvorením konkrétneho toku dopytovať na DRS, ktorý mu vygeneruje pravidlo. Na základe toho odošle tok do forwarder-a tak, aby spĺňal zadefinované pravidlá vo firewall-e. Každý kontrolér, DRS a aj firewall budú bežať ako samostatné služby na svojich portoch.
 
