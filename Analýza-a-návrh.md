@@ -1,6 +1,6 @@
 # **1.Analýza**
 
-Súčasťou analýzy tohto projektu budú softvérovo definované siete, samotné kontrolery - Ryu, ONOS a Floodlight ...
+Súčasťou analýzy tohto projektu budú softvérovo definované siete, samotné kontroléry - Ryu, ONOS a Floodlight ...
 
 ## 1.1.Softvérovo definované siete
 
