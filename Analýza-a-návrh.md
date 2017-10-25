@@ -49,6 +49,9 @@ Z obrázku vyplýva, že firewall bude generovať pravidlá, ktoré budú ulože
 
  Firewall bude generovať pravidlá pre DRS. Tieto pravidlá budú do firewall-u pridané správcom systému. Na tento účel bude vytvorený sprievodca pridaním pravidla. Pravidlá budú povoľovať alebo zakazovať definované druhy komunikácie. Zameriame sa hlavne na ping, web a telnet komunikáciu.
 
+### Obrázok 2 Activity diagram pridania pravidla do firewallu
+![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-xcelesova-xvalkoj1/blob/master/docs/images/activity_diagram_dovi.jpg)
+
 # **4.Testovanie**
 
 V tejto časti popíšeme, ktoré testovacie scenáre použijeme na overenie funkcionality konkrétnych častí nášho systému.
