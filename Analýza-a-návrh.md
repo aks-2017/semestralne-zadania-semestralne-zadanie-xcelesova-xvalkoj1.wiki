@@ -1,6 +1,6 @@
 # **1.Analýza**
 
-Súčasťou analýzy tohto projektu budú samotné softvérovo definované siete, komunikačný protokol OpenFlow, kontroléry - Ryu, ONOS a Floodlight a emulačný nástroj Mininet.
+Súčasťou analýzy tohto projektu budú samotné softvérovo riadené siete, komunikačný protokol OpenFlow, kontroléry - Ryu, ONOS a Floodlight a emulačný nástroj Mininet.
 
 ## 1.1.Softvérovo definované siete
 
