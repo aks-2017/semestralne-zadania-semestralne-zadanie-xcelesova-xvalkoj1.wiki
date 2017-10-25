@@ -45,12 +45,14 @@ Našim cieľom je navrhnúť a implementovať systém, ktorý predstavili autori
 
 Z obrázku vyplýva, že firewall bude generovať pravidlá, ktoré budú uložené v DRS. DRS bude mať pohľad na celú topológiu. Na kontroléroch bude bežať Ryu kontrolér, ktorý si bude držať pravidlá a toky len pre svoju SDN doménu. Kontrolér sa bude pred vytvorením konkrétneho toku dopytovať na DRS, ktorý mu vygeneruje pravidlo. Na základe toho odošle tok do forwarder-a tak, aby spĺňal zadefinované pravidlá vo firewall-e. Každý kontrolér, DRS a aj firewall budú bežať ako samostatné služby na svojich portoch.
 
- DRS bude mať uložené všetky pravidlá, ktoré mu vygeneruje firewall. Takto bude vedieť rýchlo reagovať na dopyty od kontrolérov a odpovedať im. Tým pádom dosiahneme rýchlu odozvu. Rozložením pravidiel medzi viacero kontrolérov sa zníži pravdepodobnosť zahltenia niektorého z kontrolérov. Kontroléry budú ovládať len svoju SDN doménu. Nebudú mať prehľad aké toky sú v inej doméne. Budú vedieť len vygenerovať toky na dopravenie sieťovej premávky do druhej domény. Toto riešenie bude otestované voči single kontrolérom Floodlight a ONOS, rovnako ako to urobili autori článku [6].
+DRS bude mať uložené všetky pravidlá, ktoré mu vygeneruje firewall. Tieto pravidlá sa budú ukladať na disk, aby sa nestratili v prípade nečakaného výpadku DRS. DRS bude vedieť rýchlo reagovať na dopyty od kontrolérov a odpovedať im. Tým pádom dosiahneme rýchlu odozvu. Rozložením pravidiel medzi viacero kontrolérov sa zníži pravdepodobnosť zahltenia niektorého z kontrolérov. Kontroléry budú ovládať len svoju SDN doménu. Nebudú mať prehľad aké toky sú v inej doméne. Budú vedieť len vygenerovať toky na dopravenie sieťovej premávky do druhej domény. Toto riešenie bude otestované voči single kontrolérom Floodlight a ONOS, rovnako ako to urobili autori článku [6].
 
- Firewall bude generovať pravidlá pre DRS. Tieto pravidlá budú do firewall-u pridané správcom systému. Na tento účel bude vytvorený sprievodca pridaním pravidla. Pravidlá budú povoľovať alebo zakazovať definované druhy komunikácie. Zameriame sa hlavne na ping, web a telnet komunikáciu.
+Firewall bude generovať pravidlá pre DRS. Tieto pravidlá budú do firewall-u pridané správcom systému. Na tento účel bude vytvorený sprievodca pridaním pravidla. Pravidlá budú povoľovať alebo zakazovať definované druhy komunikácie. Zameriame sa hlavne na ping, web a telnet komunikáciu.
 
 ### Obrázok 2 Activity diagram pridania pravidla do firewallu
 ![](https://github.com/aks-2017/semestralne-zadania-semestralne-zadanie-xcelesova-xvalkoj1/blob/master/docs/images/activity_diagram_dovi.jpg)
+
+Obrázok 2 znázorňuje vytvorenie a pridanie nového pravidla do DRS. Správca vytvorí nové pravidlo pomocou sprievodcu vo firewall-i. Toto pravidlo sa odošle do DRS a skontroluje sa, či sa náhodou už rovnaké pravidlo nenachádza v databáze. Ak tam také pravidlo ešte nie je, tak sa vytvorí a skontroluje sa, či toto nové pravidlo ovpyvňuje nejaké existujúce toky. V prípade, že ovplyvňuje, tak sa aktualizujú pravidlá v kontroléroch a tým pádom aj toky vo forwarderoch.
 
 # **4.Testovanie**
 
