@@ -34,7 +34,13 @@ Mininet je sieťový emulátor, ktorý vytvára realistickú virtuálnu sieť s 
 
 # **2.Existujúce riešenie**
 
-Autori [6] predstavili systém, ktorý sa zaoberá bezpečnostnými a výkonnostnými problémami súčasných SDN kontrolérov. Autori navrhli DRS (distribuované uloženie pravidiel), nové riešenie s viacerými kontrolérmi, ktoré môže pomôcť zmierniť bezpečnostné riziká v SDN a zlepšiť výkon SDN kontrolérov. Konkrétne, DRS dokáže zmierniť útok prostredníctvom zahltenia kontroléra strategickým rozdistribuovaním jednotlivých pravidiel tokov medzi kontroléry. DRS navyše používa kontrolu konzistencie založenú na MHT aby detegovalo zmeny pravidiel. Na zvýšenie výkonu DRS využíva ukladanie pravidiel do vyrovnávacej pamäte. Tým sa zníži čas potrebný na odozvu a zvýši výkon spracovania. Testovanie preukázalo efektívnosť kontroly konzistencie a aktualizácie pravidiel. Autori tvrdia, že DRS je výkonnejší a rýchlejší ako Floodlight a ONOS.
+Autori [6] predstavili systém, ktorý zvyšuje bezpečnosť a výkon súčasných SDN kontrolérov. Navrhli DRS (Distributed Rule Store - distribuované úložisko pravidiel) pre architektúru s viacerými kontrolérmi. Tento systém dokáže znížiť pravdepodobnosť zahltenia niektorého z kontrolérov. To sa dosiahne tak, že každý kontrolér ovláda svoju doménu. Takže kontrolér má len prehľad o tokoch vo svojej doméne a takto vie rýchlejšie reagovať na zmeny a zvýši sa tým výkon kontroléra. Jednotlivé pravidlá pre kontroléry sú strategicky rozdistribuované medzi kontrolérmi. 
+
+Na ochranu pred škodlivou modifikáciou niektorého z kontrolérov, DRS používa kontrolu konzistencie založenú na MHT. Pravidlá sú ukladané do primárneho kontroléra a potom aj do sekundárnych, aby bola možná detekcia škodlivej modifikácie. 
+
+DRS si pravidlá, ktoré sú vygenerované aplikáciami, napr. na smerovanie, ukladá do vyrovnávacej pamäte. Takto vie rýchlo reagovať na dopyty od kontrolérov a strategicky im priraďovať pravidlá. Tým sa zníži čas potrebný na odozvu a zvýši výkon spracovania.
+
+Testovanie preukázalo efektívnosť kontroly konzistencie a aktualizácie pravidiel. Autori tvrdia, že DRS je výkonnejší a rýchlejší ako Floodlight a ONOS.
 
 # **3.Návrh**
 
