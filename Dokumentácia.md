@@ -2,6 +2,8 @@
 
 # **1.Úvod**
 
+Kľúčovým prvkom SDN sietí je riadiaci uzol. Keďže architektúra SDN je centralizovaná, riadiaci uzol sa stáva bodom náchylným na útok, ktorý keď zlyhá, ovplyvní to správanie v celej sieti, ktorú riadil. Môže ísť napríklad o útok zahltením pomocou UDP paketov, kedy na riadiaci uzol prichádza veľké množstvo požiadaviek na vytvorenie toku. Existujú riešenia, kedy je jeden riadiaci uzol nahradený architektúrou s viacerými riadiacimi uzlami, avšak tieto riešenia sú stále založené na architektúre s jedným riadiacim prvkom. Preto prichádza do úvahy riešenie s distribuovaným úložiskom pravidiel na viacero riadiacich uzlov. 
+
 # **2.Analýza**
 
 Súčasťou analýzy tohto projektu budú samotné softvérovo riadené siete, komunikačný protokol OpenFlow, kontroléry - Ryu, ONOS a Floodlight a emulačný nástroj Mininet.
