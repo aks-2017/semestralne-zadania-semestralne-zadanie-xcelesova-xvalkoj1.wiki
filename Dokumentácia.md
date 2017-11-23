@@ -66,15 +66,22 @@ Firewall bude generovať pravidlá pre DRS. Tieto pravidlá budú do firewall-u 
 
 Obrázok 2 znázorňuje vytvorenie a pridanie nového pravidla do DRS. Správca vytvorí nové pravidlo pomocou sprievodcu vo firewall-i. Toto pravidlo sa odošle do DRS a skontroluje sa, či sa náhodou už rovnaké pravidlo nenachádza v databáze. Ak tam také pravidlo ešte nie je, tak sa vytvorí a skontroluje sa, či toto nové pravidlo ovpyvňuje nejaké existujúce toky. V prípade, že ovplyvňuje, tak sa aktualizujú pravidlá v kontroléroch a tým pádom aj toky vo forwarderoch.
 
-# **5.Testovanie**
+# **5.Implementácia**
+
+Na implementáciu bol využitý jazyk Python.
+ 
+## 5.1.Firewall
+
+
+# **6.Testovanie**
 
 V tejto časti popíšeme, ktoré testovacie scenáre použijeme na overenie funkcionality konkrétnych častí nášho systému.
 
-## 5.1.Testovanie priepustnosti
+## 6.1.Testovanie priepustnosti
 
 V tomto scenári otestujeme základnú funkcionalitu nášho DRS a to zvýšenie priepustnosti rozdelením pravidiel medzi viacero kontrolérov. Výsledky porovnáme s architektúrou s jedným kontrolérom, Floodlight a ONOS.
 
-## 5.2.Testovanie pravidiel
+## 6.2.Testovanie pravidiel
 
 Tento scenár bude zameraný na testovanie pravidiel. Správca vo firewall-e vytvorí pravidlo na zakázanie komunikácie medzi PC1 a PC2. Bude to testovanie, ako sa vytvoria toky v rámci jednej SDN domény.
 
@@ -82,7 +89,7 @@ Následne otestujeme kontrolu komunikácie medzi SDN doménami. DRS automaticky 
 
 Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pravidiel počas behu všetkých služieb. DRS bude dynamicky odosielať pravidlá kontrolérom podľa príkazov, ktoré dostane od firewall-u.
 
-# **6.Zdroje**
+# **7.Zdroje**
 [1] ROUSE, M. and BURKE, J.: Software-defined networking. [Online] http://searchsdn.techtarget.com/definition/software-defined-networking-SDN
 
 [2] ROUSE, M.: Data plane (DP). [Online] http://searchsdn.techtarget.com/definition/data-plane-DP
