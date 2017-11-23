@@ -1,8 +1,12 @@
-# **1.Analýza**
+# **Abstrakt**
+
+# **1.Úvod**
+
+# **2.Analýza**
 
 Súčasťou analýzy tohto projektu budú samotné softvérovo riadené siete, komunikačný protokol OpenFlow, kontroléry - Ryu, ONOS a Floodlight a emulačný nástroj Mininet.
 
-## 1.1.Softvérovo definované siete
+## 2.1.Softvérovo definované siete
 
 Softvérovo riadené siete (SDN) v sebe zahŕňajú sieťovú technológiu zameranú na agilnú a flexibilnú sieť ako virtualizovaná infraštruktúra moderného dátového centra. Cieľom SDN je vytvoriť takú infraštruktúru, ktorá bude umožňovať administrátorom rýchlo reagovať na zmeny v požiadavkách na sieť. Administrátor má v SDN možnosť ovládať premávku siete bez toho aby sa dotkol reálnych zariadení a poskytovať sieťové služby tam, kde sú potrebné. Nemusí brať ohľad na to ako sú jednotlivé zariadenia zapojené. Kľúčovými technológiami sú funkcionálne oddelenie častí, sieťová virtualizácia a automatizácia pomocou programovateľnosti. SDN sa primárne zameriava na oddelenie riadiacej časti siete, ktorá sa stará o to, ako budú pakety prechádzať sieťou, od dátovej časti, ktorá presúva pakety z bodu A do bodu B. SDN prepínače sa správajú ku každému paketu rovnako. V štandardnom fungovaní SDN, pravidlá na spracovanie paketov sú poslané do SDN prepínača z kontroléra. Je to riadiaci prvok, ktorý beží na centrálnom serveri. Sieťové zariadenia sa potom dopytujú na tento kontrolér a on im poskytuje informácie o tom ako majú spracovať sieťovú  premávku. Kontroléry komunikujú so sieťovými zariadeniami pomocou „south bound“ rozhrania, zvyčajne je to OpenFlow ale existujú aj iné protokoly [1]
 Riadiaca vrstva je zodpovedná za smerovanie a signalizuje premávku. Riadi pakety medzi sieťovými zariadeniami. V SDN je riadiaca vrstva oddelená od hardvéru a implementovaná do softvéru. To jej umožňuje byť programovateľnou a výsledkom je oveľa flexibilnejšia správa siete. Administrátor je potom schopný riadiť premávku a meniť jednotlivé pravidlá siete – meniť priority paketov alebo blokovať určité typy paketov a to do najmenších detailov. Dátová vrstva, známa tiež ako používateľská alebo prenosná vrstva, je časť siete zodpovedná za prenos sieťovej premávky. [2]
@@ -11,28 +15,28 @@ SDN, vďaka oddelenej dátovej a riadiacej vrstve poskytuje výbornú kontrolu n
 -	Zvýšenie výkonu: V sieťových operáciách je hlavným cieľom dosiahnuť maximálne využitie sieťovej infraštruktúry. Naproti tomu, optimalizovanie siete ako celku je ťažká úloha. Aktuálne prístupy k optimalizácii vedú k optimalizovaniu len určitej časti siete. Tieto prístupy sú založené len na lokálnych informáciách, bez brania v úvahu ostatné vrstvy. To môže viesť až ku konfliktným operáciám v sieti. SDN poskytuje možnosť globálnej optimalizácie. SDN dovoľuje centralizovanú kontrolu s globálnym pohľadom na sieť a spätno-väzobnú kontrolu s informáciami z rôznych vrstiev sieťovej infraštruktúry. Takto sa veľa výkonnostných problémov stane manažovateľnými so správne navrhnutými centralizovanými algoritmami.
 -	Podporovať inováciu: Sieťové aplikácie by sa mali v budúcnosti skôr inovovať ako predpovedať to, ako sa budú siete správať a tým pádom perfektne vyhovovať požiadavkám budúcich aplikácií. Každý nový nápad čelí hneď implementácii, experimentovaniu a nasadeniu do existujúcej siete. Hlavným problémom je proprietárny hardvér, ktorý je nemožné modifikovať kvôli experimentovaniu. Aj keď je experimentovanie možné, tak je separované v zjednodušenej testovacej vetve. Experimenty takto nedávajú uspokojivé výsledky. SDN posúva inovácie tak, že poskytuje programovateľnú sieťovú platformu na implementovanie, experimentovanie a umiestňovanie nových nápadov, aplikácií a služieb. Vysoká konfigurovateľnosť SDN umožňuje separovanie virtuálnych sietí a to dovoľuje experimentovanie na reálnych zariadeniach. [3]
 
-## 1.2.OpenFlow
+## 2.2.OpenFlow
 
 OpenFlow je protokol, ktorý umožňuje riadiacemu prvku riadiť sieťové SDN prepínače, aby vedeli kam posielať pakety. Každý SDN prepínač obsahuje proprietárny software, ktorý riadi jeho prevádzku. S použitím OpenFlow protokolu, to ako budú pakety posielané je centralizované. Sieť je takto naprogramovaná nezávisle na SDN prepínačoch a ostatných zariadeniach na dátovej vrstve.
 
-## 1.3.Kontrolér Ryu
+## 2.3.Kontrolér Ryu
 
 Ryu kontrolér je voľne dostupný SDN kontrolér, ktorý je navrhnutý aby zvýšil agilitu siete. To dosahuje tým, že poskytuje jednoduchý pôsob ako spravovať premávku v sieti. Vo všeobecnosti môžeme povedať, že SDN kontrolér je mozgom SDN prostredia. Pomocou južného rozhrania komunikuje s prepínačmi a smerovačmi. Na komunikáciu s biznis logikou a aplikáciami využíva severné rozhranie. Kontrolér je implementovaný v jazyku Python a podporuje OpenFlow protokol.
 Tento kontrolér poskytuje softvérové komponenty, ktoré umožňujú jednoduchú a rýchlu tvorbu aplikácií na správu siete. Prístup pomocou komponentov pomáha organizáciám upraviť ich infraštruktúry podľa vlastných predstáv. Vývojári dokážu rýchlo a jednoducho modifikovať existujúce komponenty alebo implementovať ich vlastné aby zabezpečili to, že sieť, ktorú kontrolér ovláda bude spĺňať požiadavky rôznych aplikácií.
 
-## 1.4. Kontrolér ONOS
+## 2.4. Kontrolér ONOS
 
 Open Network Operating System poskytuje riadiacu časť pre softvérovo definované siete, správu sieťových komponentov, ako sú prepínače a poskytuje komunikačné služby koncovým hostiteľom a susedným sieťam. Môže bežať ako distribuovaný systém na viacerých serveroch, čo mu umožňuje využívať zdroje CPU a pamäte viacerých serverov, zatiaľ čo poskytuje odolnosť voči chybám v dôsledku zlyhania servera a potenciálne podporuje upgrade hardvéru a softvéru bez prerušenia sieťovej prevádzky [4].
 
-## 1.5. Kontrolér Floodlight
+## 2.5. Kontrolér Floodlight
 
 Floodlight je kontrolér SDN sietí, ktorý ponúka spoločnosť Big Switch Networks, ktorá pracuje s OpenFlow protokolom na riadenie tokov. Kontrolér je zodpovedný za udržiavanie všetkých sieťových pravidiel. Floodlight kontroler je stále open source, nezapojil sa do projektu OpenDaylight. Výhodami Floodlight sú tie, že je vhodný pre vývojárov, nakoľko im umožňuje ľahko prispôsobiť softvér a vyvíjať aplikácie. Zdrojový kód kontrolera je napísaný v jazyku Java. Zahrnuté sú aplikačné rozhrania - REST API, ktoré uľahčujú programovanie rozhrania s produktom a webstránka kontrolera ponúka príklady kódov, ktoré napomáhajú vývojárom pri budovaní kódu. Floodlight funguje v rôznych prostrediach a môže sa zhodovať s tým, čo už majú podniky k dispozícii. Taktiež môže byť spustený ako sieťový backend pre OpenStack pomocou doplnku Neutron.
 
-## 1.6. Mininet
+## 2.6. Mininet
 
 Mininet je sieťový emulátor, ktorý vytvára realistickú virtuálnu sieť s reálnym jadrom, routrami, switchmi a aplikačným kódom na jednom stroji (virtuálny stroj, cloud ...). Na vytvorenie stačí jediný príkaz a to >sudo mn. Mininet je užitočný pre development, výučbu či výskum, keďže poskytuje jednoduchú komunikáciu so sieťou pomocou Mininet CLI (a rozhraním API), umožňuje upravovanie, zdieľanie či nasadenie siete na skutočný hardvér. Tiež je to spôsob, ako vyvíjať a experimentovať s komunikačným protokolom OpenFlowom a SDN sieťami. V súčasnosti je Mininet aktívne vyvíjaný s podporovaný, s licenciou BSD Open Source [5].
 
-# **2.Existujúce riešenie**
+# **3.Existujúce riešenie**
 
 Autori [6] predstavili systém, ktorý zvyšuje bezpečnosť a výkon súčasných SDN kontrolérov. Navrhli DRS (Distributed Rule Store - distribuované úložisko pravidiel) pre architektúru s viacerými kontrolérmi. Tento systém dokáže znížiť pravdepodobnosť zahltenia niektorého z kontrolérov. To sa dosiahne tak, že každý kontrolér ovláda svoju doménu. Takže kontrolér má len prehľad o tokoch vo svojej doméne a takto vie rýchlejšie reagovať na zmeny a zvýši sa tým výkon kontroléra. Jednotlivé pravidlá pre kontroléry sú strategicky rozdistribuované medzi kontrolérmi. 
 
@@ -42,7 +46,7 @@ DRS si pravidlá, ktoré sú vygenerované aplikáciami, napr. na smerovanie, uk
 
 Testovanie preukázalo efektívnosť kontroly konzistencie a aktualizácie pravidiel. Autori tvrdia, že DRS je výkonnejší a rýchlejší ako Floodlight a ONOS.
 
-# **3.Návrh**
+# **4.Návrh**
 
 Našim cieľom je navrhnúť a implementovať systém, ktorý predstavili autori článku [6]. Z predstaveného systému sme si vybrali návrh a implementáciu DRS (distribuovaného úložiska pravidiel), do ktorého bude generovať pravidlá aplikácia bežiaca nad ním a to firewall. DRS bude rozdeľovať pravidlá medzi kontroléry. Každý kontrolér spravuje svoju SDN doménu, ako môžeme vidieť na obrázku 1.
 
@@ -60,15 +64,15 @@ Firewall bude generovať pravidlá pre DRS. Tieto pravidlá budú do firewall-u 
 
 Obrázok 2 znázorňuje vytvorenie a pridanie nového pravidla do DRS. Správca vytvorí nové pravidlo pomocou sprievodcu vo firewall-i. Toto pravidlo sa odošle do DRS a skontroluje sa, či sa náhodou už rovnaké pravidlo nenachádza v databáze. Ak tam také pravidlo ešte nie je, tak sa vytvorí a skontroluje sa, či toto nové pravidlo ovpyvňuje nejaké existujúce toky. V prípade, že ovplyvňuje, tak sa aktualizujú pravidlá v kontroléroch a tým pádom aj toky vo forwarderoch.
 
-# **4.Testovanie**
+# **5.Testovanie**
 
 V tejto časti popíšeme, ktoré testovacie scenáre použijeme na overenie funkcionality konkrétnych častí nášho systému.
 
-## 4.1.Testovanie priepustnosti
+## 5.1.Testovanie priepustnosti
 
 V tomto scenári otestujeme základnú funkcionalitu nášho DRS a to zvýšenie priepustnosti rozdelením pravidiel medzi viacero kontrolérov. Výsledky porovnáme s architektúrou s jedným kontrolérom, Floodlight a ONOS.
 
-## 4.2.Testovanie pravidiel
+## 5.2.Testovanie pravidiel
 
 Tento scenár bude zameraný na testovanie pravidiel. Správca vo firewall-e vytvorí pravidlo na zakázanie komunikácie medzi PC1 a PC2. Bude to testovanie, ako sa vytvoria toky v rámci jednej SDN domény.
 
@@ -76,7 +80,7 @@ Následne otestujeme kontrolu komunikácie medzi SDN doménami. DRS automaticky 
 
 Na záver otestujeme dynamické správanie DRS pridávaním a odstraňovaním pravidiel počas behu všetkých služieb. DRS bude dynamicky odosielať pravidlá kontrolérom podľa príkazov, ktoré dostane od firewall-u.
 
-# **5.Zdroje**
+# **6.Zdroje**
 [1] ROUSE, M. and BURKE, J.: Software-defined networking. [Online] http://searchsdn.techtarget.com/definition/software-defined-networking-SDN
 
 [2] ROUSE, M.: Data plane (DP). [Online] http://searchsdn.techtarget.com/definition/data-plane-DP
